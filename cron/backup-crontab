@@ -1,0 +1,8 @@
+# Full backup — daily at 1 AM
+0 1 * * * root /opt/scripts/backup/full-backup.sh >> /var/log/backup/cron.log 2>&1
+
+# Restore test — every Sunday at 3 AM
+0 3 * * 0 root /opt/scripts/backup/restore-test.sh >> /var/log/backup/restore-test.log 2>&1
+
+# Backup rotation — daily at 6 AM
+0 6 * * * root find /backup -mtime +30 -name "*.gz" -delete
